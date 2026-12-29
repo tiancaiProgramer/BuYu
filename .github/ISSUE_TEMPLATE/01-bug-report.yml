@@ -1,0 +1,73 @@
+name: 问题反馈
+description: 报告登录、播放、下载、歌单或界面异常
+title: "[问题] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先[搜索已有反馈](https://github.com/tiancaiProgramer/BuYu/issues)，同一问题可以直接补充信息。
+        **这里的内容公开可见。** 请遮挡账号、头像、二维码和通知内容，切勿上传密码、验证码、Cookie、令牌或带签名的下载链接。
+  - type: input
+    id: version
+    attributes:
+      label: BuYu 版本
+      description: 在「设置 → 检测更新」一栏查看版本号和括号内的构建号。共存测试版请注明。
+      placeholder: "例如 2.0.11（2135）"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备型号
+      placeholder: 例如 小米 15
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: 系统版本
+      placeholder: 例如 Android 16，HyperOS 3.0
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: 涉及的音乐来源
+      multiple: true
+      options:
+        - 网易云音乐
+        - QQ音乐
+        - 本地音乐
+        - 与音源无关或不确定
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何重现
+      description: 请从打开哪个页面开始写，注明是每次出现还是偶尔出现。
+      placeholder: |
+        1. 打开歌单，切到横屏
+        2. 点击歌曲旁的菜单
+        3. 选择下载
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际发生了什么
+      description: 有报错时请附提示原文。播放或下载问题可补充歌名、歌手、所选音质和网络环境。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你期待的结果
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 截图或录屏（选填）
+      description: 可以粘贴或拖入已遮挡个人信息的图片或视频。

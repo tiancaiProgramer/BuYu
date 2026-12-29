@@ -13,6 +13,7 @@ import '../../widget/adaptive_wallpaper.dart';
 import 'package:bujuan/common/constants/key.dart';
 import 'package:bujuan/common/display_mode.dart';
 import 'app_update_tile.dart';
+import 'feedback_tile.dart';
 import 'package:bujuan/pages/home/home_controller.dart';
 import 'package:bujuan/widget/app_bar.dart';
 import 'package:bujuan/widget/landscape_cards.dart';
@@ -291,6 +292,7 @@ abstract class _SettingsState<T extends StatefulWidget> extends State<T> {
           AppUpdateTile(
               key: const ValueKey('github-update-setting'),
               titleStyle: TextStyle(fontSize: 30.sp)),
+          const FeedbackTile(key: ValueKey('github-feedback-setting')),
         ]),
       ]));
 }

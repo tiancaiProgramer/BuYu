@@ -1,0 +1,44 @@
+name: 功能建议
+description: 提出新功能，或建议改进现有操作和界面
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可以先[查看已有建议](https://github.com/tiancaiProgramer/BuYu/issues)，在相同需求下补充你的使用场景。
+        反馈会公开显示。请勿包含账号信息、登录二维码、验证码、Cookie 或令牌。
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 你在什么情况下使用 BuYu？现在的操作有哪些不便？
+      placeholder: 例如 在车机横屏使用时，切换歌单要反复返回首页。
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望添加或改进什么
+      description: 可以描述希望从哪里进入、怎样操作，以及最后看到什么结果。
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及的功能（选填）
+      multiple: true
+      options:
+        - 登录与音源管理
+        - 首页与搜索
+        - 播放与歌词
+        - 歌单与收藏
+        - 下载与本地音乐
+        - 横竖屏与界面
+        - 车机与电视
+        - 其他
+  - type: textarea
+    id: reference
+    attributes:
+      label: 参考截图或补充说明（选填）
+      description: 可以附上草图、参考应用的操作方式或已遮挡个人信息的截图。

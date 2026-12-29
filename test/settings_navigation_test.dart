@@ -142,6 +142,44 @@ void main() {
               return result;
             });
             expect(pixel, theme.scaffoldBackgroundColor);
+            final feedback = find.byKey(const ValueKey('github-feedback-setting'));
+            await tester.ensureVisible(feedback);
+            await tester.pumpAndSettle();
+            expect(find.text('问题反馈与建议'), findsOneWidget);
+            final update = find.byKey(const ValueKey('github-update-setting'));
+            final a = tester.getCenter(update);
+            final b = tester.getCenter(feedback);
+            if (size.width > size.height) {
+              expect(b.dx, greaterThan(a.dx));
+            } else {
+              expect(b.dy, greaterThan(a.dy));
+            }
+
+            const launcher = MethodChannel('plugins.flutter.io/url_launcher');
+            final messenger = tester.binding.defaultBinaryMessenger;
+            String? launched;
+            messenger.setMockMethodCallHandler(launcher, (call) async {
+              if (call.method == 'launch') launched = call.arguments['url'];
+              return !dark;
+            });
+            addTearDown(() => messenger.setMockMethodCallHandler(launcher, null));
+            await tester.tap(feedback);
+            await tester.pumpAndSettle();
+            const url = 'https://github.com/tiancaiProgramer/BuYu/issues/new/choose';
+            expect(launched, url);
+            if (dark) {
+              String? copied;
+              messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+                if (call.method == 'Clipboard.setData') copied = call.arguments['text'];
+                return null;
+              });
+              addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+              await tester.tap(find.text('复制链接'));
+              await tester.pumpAndSettle();
+              expect(copied, url);
+            } else {
+              expect(find.byType(SnackBar), findsNothing);
+            }
           }
           expect(tester.takeException(), isNull);
         }
