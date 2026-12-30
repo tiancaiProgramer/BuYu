@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "source": "qq",
+  "version": 3,
+  "autoQr": true,
+  "pollSeconds": 3,
+  "rules": [
+    {
+      "match": "exact",
+      "text": "query",
+      "weight": 60
+    },
+    {
+      "match": "prefix",
+      "text": "query",
+      "weight": 15
+    },
+    {
+      "match": "contains",
+      "text": "伴奏",
+      "weight": -30
+    },
+    {
+      "match": "contains",
+      "text": "翻唱",
+      "weight": -30
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "plugins": [
+    {
+      "source": "qq",
+      "version": 3,
+      "minBuild": 2153,
+      "maxBuild": 999999,
+      "sha256": "fbe714e1bc16e5f44be167597a2494c0492b508a625cca9329e8560a2a334273"
+    },
+    {
+      "source": "netease",
+      "version": 2,
+      "minBuild": 2153,
+      "maxBuild": 999999,
+      "sha256": "7b0676289917d08b7a6d1db2dd80302a09122b666f2b4f701eed9ef942eb5d50"
+    }
+  ]
+}
