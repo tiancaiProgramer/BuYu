@@ -1,0 +1,61 @@
+{
+  "schema": 4,
+  "source": "netease",
+  "version": 6,
+  "autoQr": true,
+  "pollSeconds": 3,
+  "rules": [
+    {
+      "match": "exact",
+      "text": "query",
+      "weight": 60
+    },
+    {
+      "match": "prefix",
+      "text": "query",
+      "weight": 15
+    },
+    {
+      "match": "contains",
+      "text": "伴奏",
+      "weight": -30
+    },
+    {
+      "match": "contains",
+      "text": "翻唱",
+      "weight": -30
+    }
+  ],
+  "protocol": {
+    "states": {},
+    "request": "dual",
+    "playback": "levelThenBitrate"
+  },
+  "content": {
+    "fields": {
+      "songs": "tracks",
+      "playlists": "collections",
+      "albums": "records",
+      "artists": "performers",
+      "artistTracks": "topSongs",
+      "tracks": "trackList",
+      "comments": "commentItems",
+      "lyric": "originalText",
+      "translation": "translatedText"
+    },
+    "searchLimit": 15,
+    "retrySeconds": 45
+  },
+  "features": {
+    "fields": {
+      "daily": "recommendations",
+      "fm": "radioTracks",
+      "podcasts": "shows",
+      "episodes": "episodeList"
+    },
+    "downloadWorkers": 1,
+    "downloadTimeout": 16,
+    "confirmReads": 3,
+    "confirmDelayMs": 800
+  }
+}
