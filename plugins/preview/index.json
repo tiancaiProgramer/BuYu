@@ -10,10 +10,10 @@
     },
     {
       "source": "netease",
-      "version": 2,
+      "version": 3,
       "minBuild": 2153,
       "maxBuild": 999999,
-      "sha256": "7b0676289917d08b7a6d1db2dd80302a09122b666f2b4f701eed9ef942eb5d50"
+      "sha256": "59e0cbf2fe2ec878b03f8ddc269e72398856e50abae3e96f52fd4e36c932cffe"
     }
   ]
 }
